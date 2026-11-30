@@ -43,8 +43,8 @@ def newword(prev, n, source):
     if m:
         return m[n % len(m)]
     else:
-        m = re.findall(r'([a-z]+)', source)
-        return m[n % len(m)]
+        m = re.findall(f"{prev[-1]}" + r"\s+([a-z’]+)", source)
+        return m[(n + len(prev)) % len(m)]
 
 
 def filladj(n, story, source):

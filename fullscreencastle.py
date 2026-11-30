@@ -39,51 +39,43 @@ def previous(x, y, story):
 
 
 def newword(prev, n, source):
-    m = re.findall(f"{prev}" + r"\s+([a-zA-Z][a-z]+)", source)
+    m = re.findall(f"{prev}" + r"\s+([a-zA-Z][a-z’]+)", source)
     if m:
         return m[n % len(m)]
     else:
         m = re.findall(r'([a-z]+)', source)
         return m[n % len(m)]
-        #return 'UNK'
-        #print("OH NOES, no word found!")
 
 
 def filladj(n, story, source):
     # fill in adjacent words from pos n
     #print(f'{n} ===')
     for y in range(min(n, Y)):
-        p = previous(i, y, story)
+        p = previous(n, y, story)
         try:
             nxt = newword(p, n if n < Y else y*2, source)
-            #print('DEBUG:', i, y, p, nxt)
-            story[y][i] = nxt
+            story[y][n] = nxt
         except:
-            print(f'ERROR: {y} , {i}')
+            print(f'ERROR: {y} , {n}')
 
     if n < Y:
-        for x in range(n-1):
-            p = previous(x, i, story)
+        for x in range(n+1):
+            p = previous(x, n, story)
             try:
                 nxt = newword(p, 2*x+2, source)
-                #print('DEBUG:', x, i, p, nxt)
-                story[i][x] = nxt
+                story[n][x] = nxt
             except:
-                print(f'ERROR: {i} , {x}')
+                print(f'ERROR: {n}, {x}')
 
 
 if __name__ == '__main__':
     story = [['.']*X for i in range(Y)]   # 194 * 258 = 50052 ,  aspect ratio: 194/258 = ~ 3:4
-   
-    #print(len(story))
     story[0][0] = 'I'
 
     with open('castle.txt', 'r') as f:
         castle = f.read()
 
-    #print(castle)
     for i in range(1, X):
         filladj(i, story, castle)
 
     output(story)
-
